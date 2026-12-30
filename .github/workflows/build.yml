@@ -1,0 +1,53 @@
+name: Build AutoTotem
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source archive
+        uses: actions/checkout@v4
+
+      - name: Restore project files
+        run: |
+          base64 -d source.zip.b64 | gzip -d > source.tar
+          tar -xf source.tar
+          cp autototem/build.gradle .
+          cp autototem/gradle.properties .
+          cp autototem/settings.gradle .
+          cp autototem/README.md .
+          cp -a autototem/src .
+          rm -rf autototem source.tar source.zip.b64
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Restore AutoTotem 1.21.4 project sources [skip ci]"
+          git push
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.12"
+
+      - name: Build Fabric mod
+        run: gradle build --no-daemon
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: autototem-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
