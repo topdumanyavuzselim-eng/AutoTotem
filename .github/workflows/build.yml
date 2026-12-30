@@ -8,17 +8,10 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: autototem-build-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        shell: bash
     steps:
       - name: Checkout source archive
         uses: actions/checkout@v4
