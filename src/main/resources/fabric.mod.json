@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "autototem",
+  "version": "${version}",
+  "name": "Auto Totem",
+  "description": "Can seviyesine göre offhand'e totem takar. Menü tuşunu Mod Menu'den seçin.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.secret.autototem.AutoTotemClient"],
+    "modmenu": ["com.secret.autototem.ModMenuIntegration"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*",
+    "modmenu": "*"
+  }
+}
