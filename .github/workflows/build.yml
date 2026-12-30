@@ -27,6 +27,8 @@ jobs:
         run: |
           base64 -d source.zip.b64 | gzip -d > source.tar
           tar -xf source.tar
+          sed -i 's/Math\.clamp(config\.hearts, 1, 10)/Math.max(1, Math.min(10, config.hearts))/' autototem/src/main/java/com/secret/autototem/ModConfig.java
+          sed -i 's/Math\.clamp(config\.delayMs, 0, 1000)/Math.max(0, Math.min(1000, config.delayMs))/' autototem/src/main/java/com/secret/autototem/ModConfig.java
           cp autototem/build.gradle .
           cp autototem/gradle.properties .
           cp autototem/settings.gradle .
